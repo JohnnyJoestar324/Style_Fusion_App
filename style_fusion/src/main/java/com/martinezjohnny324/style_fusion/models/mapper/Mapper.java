@@ -1,9 +1,11 @@
 package com.martinezjohnny324.style_fusion.models.mapper;
 
 import com.martinezjohnny324.style_fusion.models.Cliente;
+import com.martinezjohnny324.style_fusion.models.Infraestructura;
 import com.martinezjohnny324.style_fusion.models.Membresia;
 import com.martinezjohnny324.style_fusion.models.Users;
 import com.martinezjohnny324.style_fusion.models.dto.ClienteDto;
+import com.martinezjohnny324.style_fusion.models.dto.InfraestructuraDto;
 import com.martinezjohnny324.style_fusion.models.dto.MembresiaDto;
 import com.martinezjohnny324.style_fusion.models.dto.UsersDto;
 import com.martinezjohnny324.style_fusion.repositories.MembresiaRepository;
@@ -119,6 +121,37 @@ public class Mapper {
 
         return  u;
 
+    }
+
+
+    public InfraestructuraDto EntityToDto(Infraestructura inf){
+
+        InfraestructuraDto iDto = new InfraestructuraDto();
+         iDto.setId(inf.getId());
+         iDto.setNombreServicios(inf.getNombreServicios());
+         iDto.setProveedor(inf.getProveedor());
+         iDto.setPlan(inf.getPlan());
+         iDto.setCostoMensual(inf.getCostoMensual());
+         iDto.setMoneda(inf.getMoneda());
+         iDto.setActivo(inf.isActivo());
+         iDto.setNotas(inf.getNotas());
+        if (inf.getCategoria()!=null) {
+                iDto.setId_categoria(inf.getCategoria().getId());           
+        }
+
+         return iDto;
+
+    }
+
+    public Infraestructura DtoToEntity(InfraestructuraDto infDto){
+        Infraestructura inf = new Infraestructura();
+        inf.setId(infDto.getId());
+        inf.setNombreServicios(infDto.getNombreServicios());
+        inf.setPlan(infDto.getPlan());
+
+
+        return inf;
+        
     }
 
 }
