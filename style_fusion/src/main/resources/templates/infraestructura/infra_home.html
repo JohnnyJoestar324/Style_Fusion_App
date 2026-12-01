@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infraestructura y Costos - Style Fusion</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #e0eafc, #cfdef3);
+            min-height: 100vh;
+            margin: 0;
+            padding: 16px;
+            font-family: 'Poppins', sans-serif;
+            color: #2b303a;
+        }
+
+        .main-container {
+            max-width: 1140px;
+            margin: 0 auto;
+        }
+
+        .top-bar,
+        .summary-card,
+        .panel-card {
+            background-color: #ffffff;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+        }
+
+        .page-title {
+            font-size: clamp(1.3rem, 3.5vw, 1.9rem);
+            font-weight: 700;
+            margin: 0;
+            color: #1f2937;
+        }
+
+        .kpi-label {
+            font-size: 0.85rem;
+            color: #6c757d;
+            margin-bottom: 4px;
+        }
+
+        .kpi-value {
+            font-size: clamp(1.25rem, 3vw, 1.7rem);
+            font-weight: 700;
+            color: #0d6efd;
+        }
+
+        .btn,
+        .form-select {
+            min-height: 42px;
+            border-radius: 10px;
+        }
+
+        .table th,
+        .table td {
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 768px) {
+            body {
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="main-container">
+        <!-- Encabezado superior -->
+        <div class="top-bar p-3 p-md-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+            <div class="d-flex align-items-center gap-3">
+                <img src="/images/logo.png" alt="Style Fusion" width="40" height="40"
+                     style="object-fit: contain;" onerror="this.style.display='none'">
+                <div>
+                    <h1 class="page-title">Infraestructura y Costos en la Nube</h1>
+                    <p class="text-muted small mb-0">Vista administrativa de prueba · Style Fusion</p>
+                </div>
+            </div>
+
+            <div class="d-flex flex-column flex-sm-row gap-2 w-100 w-md-auto">
+                <a href="#categorias" class="btn btn-outline-primary px-3 d-flex align-items-center justify-content-center">
+                    Categorías
+                </a>
+                <a th:href="@{/infraestructura/nuevo_servicio}" class="btn btn-primary px-4 d-flex align-items-center justify-content-center">
+                    + Nuevo servicio
+                </a>
+                <a href="#nueva-categoria" class="btn btn-primary px-4 d-flex align-items-center justify-content-center">
+                    + Nueva categoria
+                </a>
+            </div>
+        </div>
+
+        <!-- Tarjetas de resumen (ejemplo visual) -->
+        <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+                <div class="card summary-card p-3 p-md-4 h-100">
+                    <div class="kpi-label">Costo mensual estimado</div>
+                    <div class="kpi-value">$35.00</div>
+                    <small class="text-muted mt-1">Ejemplo de referencia</small>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card summary-card p-3 p-md-4 h-100">
+                    <div class="kpi-label">Proyección anual estimada</div>
+                    <div class="kpi-value">$420.00</div>
+                    <small class="text-muted mt-1">12 meses proyectados</small>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+                <div class="card summary-card p-3 p-md-4 h-100">
+                    <div class="kpi-label">Servicios registrados</div>
+                    <div class="kpi-value">3</div>
+                    <small class="text-muted mt-1">En 3 categorías</small>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabla de ejemplo -->
+        <div class="card panel-card p-3 p-md-4">
+            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-3">
+                <h2 class="h5 fw-semibold m-0">Servicios de infraestructura</h2>
+
+                <select class="form-select w-100 w-sm-auto" aria-label="Filtrar por categoría">
+                    <option selected>Todas las categorías</option>
+                    <option>Cómputo</option>
+                    <option>Base de datos</option>
+                    <option>Almacenamiento</option>
+                </select>
+            </div>
+
+            <div class="table-responsive">
+                <table class="table table-hover align-middle mb-0">
+                    <thead class="table-light">
+                        <tr>
+                            <th>Servicio</th>
+                            <th>Categoría</th>
+                            <th>Proveedor</th>
+                            <th>Plan</th>
+                            <th>Estado</th>
+                            <th class="text-end">Costo / mes</th>
+                            <th class="text-end">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-medium">App Spring Boot</td>
+                            <td><span class="badge text-bg-light border">Cómputo</span></td>
+                            <td>Por definir</td>
+                            <td>Básico</td>
+                            <td><span class="badge text-bg-success-subtle text-success border border-success-subtle">Activo</span></td>
+                            <td class="text-end fw-semibold">$15.00</td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-sm btn-outline-primary">Editar</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium">Base de datos MySQL</td>
+                            <td><span class="badge text-bg-light border">Base de datos</span></td>
+                            <td>Por definir</td>
+                            <td>Básico</td>
+                            <td><span class="badge text-bg-success-subtle text-success border border-success-subtle">Activo</span></td>
+                            <td class="text-end fw-semibold">$20.00</td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-sm btn-outline-primary">Editar</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="fw-medium">Almacenamiento de archivos</td>
+                            <td><span class="badge text-bg-light border">Almacenamiento</span></td>
+                            <td>Por definir</td>
+                            <td>Free tier</td>
+                            <td><span class="badge text-bg-secondary-subtle text-secondary border">En evaluación</span></td>
+                            <td class="text-end fw-semibold">$0.00</td>
+                            <td class="text-end">
+                                <button type="button" class="btn btn-sm btn-outline-primary">Editar</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

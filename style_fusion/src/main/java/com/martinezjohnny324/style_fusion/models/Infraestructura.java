@@ -1,7 +1,6 @@
 package com.martinezjohnny324.style_fusion.models;
 
 import java.math.BigDecimal;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -27,7 +26,7 @@ private BigDecimal costoMensual;
 private String moneda;
 @Column(nullable = false)
 private boolean activo;
-@Column(nullable = false)
+@Column(nullable = true)
 private String notas;
 @ManyToOne 
 @JoinColumn (name = "id_categoria", nullable = false)

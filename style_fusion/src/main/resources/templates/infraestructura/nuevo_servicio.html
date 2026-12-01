@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Nuevo Cliente</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f7fa;
+        }
+        .card {
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        h2 {
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h2 class="text-center mb-4">Registrar nuevo servicio</h2>
+                    <form th:action="@{/infraestructura/guardar}" th:object="${servicio}" method="post" onsubmit="this.querySelector('button[type=submit]').disable=true;">
+                        
+                        <div class="mb-3">
+                            <label for="nombreServicios" class="form-label">Nombre:</label>
+                            <input type="text" th:field="*{nombreServicios}" id="nombreServicios" class="form-control" placeholder="Ingresa el nombre del servicio" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="proveedor" class="form-label">Proveedor:</label>
+                            <input type="text" th:field="*{proveedor}" id="proveedor" class="form-control" placeholder="Ingresa el proveedor" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="plan" class="form-label">Plan:</label>
+                            <input type="text" th:field="*{plan}" id="plan" class="form-control" placeholder="Basico" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="costoMensual" class="form-label">Costo Mensual:</label>
+                            <input type="text" inputmode = "decimal" pattern="[0-9]+(\.[0-9]{1,2})?"
+                             th:field="*{costoMensual}" id="costoMensual" class="form-control" placeholder="100.22" required>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="moneda" class="form-label">Moneda:</label>
+                            <select th:field="*{moneda}" id="moneda" class="form-select" required>
+                                <option value="USD">Dolares (USD)</option>
+                                <option value="NIO">Cordoba (NIO)</option>
+                            </select>    
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="notas" class="form-label">Notas:</label>
+                            <input type="text" th:field="*{notas}" id="notas" class="form-control" placeholder="Opcional">
+                        </div>
+
+                        <div class="mb-4">
+                            <label for="categoria" class="form-label">Categoria del servicio:</label>
+                            <select th:field="*{id_categoria}" id="categoria" class="form-select" required>
+                                <option th:each="cat : ${categoria}" 
+                                        th:value="${cat.id}" 
+                                        th:text="${cat.nombre}">
+                                    Selecciona un plan 
+                                </option>
+                            </select>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg">Guardar</button>
+                        </div>
+
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

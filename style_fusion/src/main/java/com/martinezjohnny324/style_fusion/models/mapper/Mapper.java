@@ -1,26 +1,24 @@
 package com.martinezjohnny324.style_fusion.models.mapper;
 
+import com.martinezjohnny324.style_fusion.models.Categoria;
 import com.martinezjohnny324.style_fusion.models.Cliente;
 import com.martinezjohnny324.style_fusion.models.Infraestructura;
 import com.martinezjohnny324.style_fusion.models.Membresia;
 import com.martinezjohnny324.style_fusion.models.Users;
+import com.martinezjohnny324.style_fusion.models.dto.CategoriaDto;
 import com.martinezjohnny324.style_fusion.models.dto.ClienteDto;
 import com.martinezjohnny324.style_fusion.models.dto.InfraestructuraDto;
 import com.martinezjohnny324.style_fusion.models.dto.MembresiaDto;
 import com.martinezjohnny324.style_fusion.models.dto.UsersDto;
-import com.martinezjohnny324.style_fusion.repositories.MembresiaRepository;
-import com.martinezjohnny324.style_fusion.repositories.UserRepository;
-
 import java.util.stream.Collectors;
 
 
 public class Mapper {
-    private MembresiaRepository mRepository;
-    private UserRepository uRepository;
 
+    public Mapper(){
+
+    }
     
-
-        
 
         public MembresiaDto EntityToDto(Membresia memb){
         MembresiaDto mDto = new MembresiaDto();
@@ -116,7 +114,7 @@ public class Mapper {
         u.setEmail(uDto.getEmail());
         u.setPassword(uDto.getPassword());
         u.setRole(uDto.getRole());
-        u.setCreatedAt(uDto.getCreatedAt());
+        u.setCreatedAt(uDto.getCreatedAt()); 
         u.setCliente(uDto.getcDto() != null ? DtoToEntity(uDto.getcDto()) :null);
 
         return  u;
@@ -147,11 +145,44 @@ public class Mapper {
         Infraestructura inf = new Infraestructura();
         inf.setId(infDto.getId());
         inf.setNombreServicios(infDto.getNombreServicios());
+        inf.setProveedor(infDto.getProveedor());
         inf.setPlan(infDto.getPlan());
-
-
+        inf.setCostoMensual(infDto.getCostoMensual());
+        inf.setMoneda(infDto.getMoneda());
+        inf.setActivo(infDto.isActivo());
+        inf.setNotas(infDto.getNotas());
+        if (infDto.getId_categoria()!=null) {
+            Categoria c = new Categoria();
+            c.setId(infDto.getId_categoria());
+            inf.setCategoria(c);
+        }
         return inf;
         
+    }
+
+    public CategoriaDto EntityToDto(Categoria cat){
+        CategoriaDto caDto = new CategoriaDto();
+        caDto.setId(cat.getId());
+        caDto.setNombre(cat.getNombre());
+        caDto.setDescripcion(cat.getDescripcion());
+        caDto.setIfDto(cat.getServicios()!=null ?
+                                cat.getServicios().stream().map(this::EntityToDto).collect(Collectors.toList())
+                                :null);
+        return caDto;
+    }
+        
+
+    
+
+    public Categoria DtoToEntity(CategoriaDto caDto){
+        Categoria c = new Categoria();
+        c.setId(caDto.getId());
+        c.setNombre(caDto.getNombre());
+        c.setDescripcion(caDto.getDescripcion());
+        c.setServicios(caDto.getIfDto()!=null ?
+                        caDto.getIfDto().stream().map(this::DtoToEntity).collect(Collectors.toList())
+                    :null); 
+        return c;                
     }
 
 }
