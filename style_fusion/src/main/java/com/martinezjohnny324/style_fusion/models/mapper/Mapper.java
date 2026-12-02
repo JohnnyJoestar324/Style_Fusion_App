@@ -134,7 +134,8 @@ public class Mapper {
          iDto.setActivo(inf.isActivo());
          iDto.setNotas(inf.getNotas());
         if (inf.getCategoria()!=null) {
-                iDto.setId_categoria(inf.getCategoria().getId());           
+                iDto.setId_categoria(inf.getCategoria().getId());
+                iDto.setNombreCategoria(inf.getCategoria().getNombre());           
         }
 
          return iDto;
@@ -154,6 +155,7 @@ public class Mapper {
         if (infDto.getId_categoria()!=null) {
             Categoria c = new Categoria();
             c.setId(infDto.getId_categoria());
+            c.setNombre(infDto.getNombreCategoria());
             inf.setCategoria(c);
         }
         return inf;

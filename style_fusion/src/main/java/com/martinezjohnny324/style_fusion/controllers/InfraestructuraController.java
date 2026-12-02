@@ -1,18 +1,17 @@
 package com.martinezjohnny324.style_fusion.controllers;
 
-import com.martinezjohnny324.style_fusion.services.ClienteBarberoService;
+import java.util.List;
+
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.RequestMapping;
-
 import com.martinezjohnny324.style_fusion.models.dto.CategoriaDto;
 import com.martinezjohnny324.style_fusion.models.dto.InfraestructuraDto;
 import com.martinezjohnny324.style_fusion.services.CategoriaService;
 import com.martinezjohnny324.style_fusion.services.InfraestructuraService;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 
 
 @Controller
@@ -29,7 +28,12 @@ public class InfraestructuraController {
     }
     
     @GetMapping("")
-    public String InfraHome(){
+    public String InfraHome(Model model){
+
+        List<InfraestructuraDto>ifDto=infraestructuraService.ListarServicios();
+
+        model.addAttribute("Lista_Categorias", categoriaService.listaCategorias());
+        model.addAttribute("Lista_Servicios", ifDto);
         return "infraestructura/infra_home";
     }
 
@@ -47,7 +51,7 @@ public class InfraestructuraController {
         
         infraestructuraService.guardarServicio(infDto);
 
-        return "redirect:/infraestructura/infra_home";
+        return "redirect:/infraestructura";
 
     }
     

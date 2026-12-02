@@ -30,6 +30,7 @@ public class SecurityConfig {
                 .requestMatchers("/home/").hasRole("ADMIN")
                 .requestMatchers("/membresia/**").hasRole("ADMIN")
                 .requestMatchers("/cliente/**").hasAnyRole("ADMIN")
+                .requestMatchers("/infraestructura/**").hasAnyRole("ADMIN")
                 .requestMatchers("/home_negocio").hasRole("CLIENTE")
                 .requestMatchers("/barbero/**").hasAnyRole("CLIENTE")
                 .requestMatchers("/cliente-barbero/**").hasAnyRole("CLIENTE")

@@ -3,7 +3,7 @@ package com.martinezjohnny324.style_fusion.models.dto;
 import java.math.BigDecimal;
 
 public class InfraestructuraDto {
-    private long id;
+    private Long id;
     private String nombreServicios;
     private String proveedor;
     private String plan;
@@ -12,15 +12,18 @@ public class InfraestructuraDto {
     private boolean activo;
     private String notas;
     private Long id_categoria;
+    private String nombreCategoria;
 
     public InfraestructuraDto(){
 
     }
     
-    public long getId() {
+    
+
+    public Long getId() {
         return id;
     }
-    public void setId(long id) {
+    public void setId(Long id) {
         this.id = id;
     }
     public String getNombreServicios() {
@@ -70,6 +73,18 @@ public class InfraestructuraDto {
     }
     public void setId_categoria(Long id_categoria) {
         this.id_categoria = id_categoria;
+    }
+
+
+
+    public String getNombreCategoria() {
+        return nombreCategoria;
+    }
+
+
+
+    public void setNombreCategoria(String nombreCategoria) {
+        this.nombreCategoria = nombreCategoria;
     }
 
     

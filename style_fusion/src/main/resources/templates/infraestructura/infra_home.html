@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html xmlns:th="https://www.thymeleaf.org" lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -33,11 +33,18 @@
             box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
         }
 
+        .header-text {
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
         .page-title {
             font-size: clamp(1.3rem, 3.5vw, 1.9rem);
             font-weight: 700;
             margin: 0;
             color: #1f2937;
+            line-height: 1.25;
+            white-space: normal;
         }
 
         .kpi-label {
@@ -58,9 +65,40 @@
             border-radius: 10px;
         }
 
-        .table th,
+        .category-filter {
+            width: 100%;
+            max-width: 240px;
+            white-space: normal;
+        }
+
+        .badge-computo {
+            background-color: #e7f1ff;
+            color: #0a58ca;
+            border: 1px solid #b6d4fe;
+        }
+
+        .badge-bd {
+            background-color: #e6fcf5;
+            color: #099268;
+            border: 1px solid #96f2d7;
+        }
+
+        .badge-almacenamiento {
+            background-color: #fff4e6;
+            color: #d9480f;
+            border: 1px solid #ffd8a8;
+        }
+
+        .table th {
+            vertical-align: middle;
+            white-space: nowrap;
+        }
+
         .table td {
             vertical-align: middle;
+        }
+
+        .table td:last-child {
             white-space: nowrap;
         }
 
@@ -68,37 +106,42 @@
             body {
                 padding: 28px;
             }
+
+            .category-filter {
+                width: auto;
+                min-width: 210px;
+            }
         }
     </style>
 </head>
 <body>
 
     <div class="main-container">
-        <!-- Encabezado superior -->
+        -- Encabezado superior --
         <div class="top-bar p-3 p-md-4 mb-4 d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
-            <div class="d-flex align-items-center gap-3">
+            <div class="d-flex align-items-center gap-3 header-text">
                 <img src="/images/logo.png" alt="Style Fusion" width="40" height="40"
-                     style="object-fit: contain;" onerror="this.style.display='none'">
-                <div>
+                     class="flex-shrink-0" style="object-fit: contain;" onerror="this.style.display='none'">
+                <div class="header-text">
                     <h1 class="page-title">Infraestructura y Costos en la Nube</h1>
                     <p class="text-muted small mb-0">Vista administrativa de prueba · Style Fusion</p>
                 </div>
             </div>
 
-            <div class="d-flex flex-column flex-sm-row gap-2 w-100 w-md-auto">
-                <a href="#categorias" class="btn btn-outline-primary px-3 d-flex align-items-center justify-content-center">
+            <div class="d-flex flex-column flex-sm-row flex-wrap justify-content-start justify-content-md-end gap-2 ms-md-auto w-100 w-md-auto">
+                <a th:href="@{/infraestructura/categorias_disponibles}" class="btn btn-outline-primary px-3 d-flex align-items-center justify-content-center">
                     Categorías
                 </a>
                 <a th:href="@{/infraestructura/nuevo_servicio}" class="btn btn-primary px-4 d-flex align-items-center justify-content-center">
                     + Nuevo servicio
                 </a>
-                <a href="#nueva-categoria" class="btn btn-primary px-4 d-flex align-items-center justify-content-center">
+                <a th:href="@{/infraestructura/nueva_categoria}" class="btn btn-primary px-4 d-flex align-items-center justify-content-center">
                     + Nueva categoria
                 </a>
             </div>
         </div>
 
-        <!-- Tarjetas de resumen (ejemplo visual) -->
+        -- Tarjetas de resumen --
         <div class="row g-3 mb-4">
             <div class="col-12 col-md-4">
                 <div class="card summary-card p-3 p-md-4 h-100">
@@ -125,16 +168,17 @@
             </div>
         </div>
 
-        <!-- Tabla de ejemplo -->
+        
         <div class="card panel-card p-3 p-md-4">
             <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-3">
                 <h2 class="h5 fw-semibold m-0">Servicios de infraestructura</h2>
 
-                <select class="form-select w-100 w-sm-auto" aria-label="Filtrar por categoría">
+                <select class="form-select category-filter" aria-label="Filtrar por categoría">
                     <option selected>Todas las categorías</option>
-                    <option>Cómputo</option>
-                    <option>Base de datos</option>
-                    <option>Almacenamiento</option>
+                    <option th:each="lca:${Lista_Categorias}"
+                            th:value="${lca.id}"
+                            th:text="${lca.nombre}">
+                    </option>                    
                 </select>
             </div>
 
@@ -152,42 +196,20 @@
                         </tr>
                     </thead>
                     <tbody>
-                        <tr>
-                            <td class="fw-medium">App Spring Boot</td>
-                            <td><span class="badge text-bg-light border">Cómputo</span></td>
-                            <td>Por definir</td>
-                            <td>Básico</td>
+                        <tr th:each="lservicios : ${Lista_Servicios}">
+                            <td th:text="${lservicios.nombreServicios}" class="fw-medium"></td>
+                            <td ><span th:text="${lservicios.nombreCategoria}" class="badge rounded-pill px-3 py-2 badge-computo"></span></td>
+                            <td th:text="${lservicios.proveedor}"></td>
+                            <td th:text="${lservicios.plan}"></td>
                             <td><span class="badge text-bg-success-subtle text-success border border-success-subtle">Activo</span></td>
-                            <td class="text-end fw-semibold">$15.00</td>
+                            <td th:text="${lservicios.costoMensual}" class="text-end fw-semibold">$</td>
                             <td class="text-end">
                                 <button type="button" class="btn btn-sm btn-outline-primary">Editar</button>
                                 <button type="button" class="btn btn-sm btn-outline-danger">Eliminar</button>
                             </td>
                         </tr>
-                        <tr>
-                            <td class="fw-medium">Base de datos MySQL</td>
-                            <td><span class="badge text-bg-light border">Base de datos</span></td>
-                            <td>Por definir</td>
-                            <td>Básico</td>
-                            <td><span class="badge text-bg-success-subtle text-success border border-success-subtle">Activo</span></td>
-                            <td class="text-end fw-semibold">$20.00</td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-primary">Editar</button>
-                                <button type="button" class="btn btn-sm btn-outline-danger">Eliminar</button>
-                            </td>
-                        </tr>
-                        <tr>
-                            <td class="fw-medium">Almacenamiento de archivos</td>
-                            <td><span class="badge text-bg-light border">Almacenamiento</span></td>
-                            <td>Por definir</td>
-                            <td>Free tier</td>
-                            <td><span class="badge text-bg-secondary-subtle text-secondary border">En evaluación</span></td>
-                            <td class="text-end fw-semibold">$0.00</td>
-                            <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-primary">Editar</button>
-                                <button type="button" class="btn btn-sm btn-outline-danger">Eliminar</button>
-                            </td>
-                        </tr>
+                     
+                       
                     </tbody>
                 </table>
             </div>
