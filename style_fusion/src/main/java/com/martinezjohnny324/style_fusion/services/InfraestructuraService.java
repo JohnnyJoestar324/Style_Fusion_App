@@ -66,6 +66,12 @@ public class InfraestructuraService {
                             .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
+
+    public Long CantidadCategorias(List<ReporteInfraestructuraDto>reporteCategorias){
+        return reporteCategorias.stream().map(ReporteInfraestructuraDto::getCantidadCategorias)
+                                .reduce(0L, Long::sum);
+    }
+
     public Long CantidadServicios(List<ReporteInfraestructuraDto>reportecantidad){
         return reportecantidad.stream().map(ReporteInfraestructuraDto::getCantidadServicios)
                                 .reduce(0L, Long::sum);

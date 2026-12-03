@@ -6,12 +6,14 @@ public class ReporteInfraestructuraDto {
 
 private String nombre;
 private Long CantidadServicios;
+private Long CantidadCategorias;
 private BigDecimal costoTotal;
 private BigDecimal totalProyeccionAnual;
 
-public ReporteInfraestructuraDto(String nombre, Long cantidadServicios,BigDecimal costoTotal, BigDecimal totalProyeccionAnual) {
+public ReporteInfraestructuraDto(String nombre, Long cantidadServicios,Long CantidadCategorias,BigDecimal costoTotal, BigDecimal totalProyeccionAnual) {
     this.nombre = nombre;
     this.CantidadServicios = cantidadServicios;
+    this.CantidadCategorias = CantidadCategorias;
     this.costoTotal = costoTotal;
     this.totalProyeccionAnual = totalProyeccionAnual;
 }
@@ -52,6 +54,14 @@ public BigDecimal getCostoTotal() {
 
 public void setCostoTotal(BigDecimal costoTotal) {
     this.costoTotal = costoTotal;
+}
+
+public Long getCantidadCategorias() {
+    return CantidadCategorias;
+}
+
+public void setCantidadCategorias(Long cantidadCategorias) {
+    CantidadCategorias = cantidadCategorias;
 }
 
 

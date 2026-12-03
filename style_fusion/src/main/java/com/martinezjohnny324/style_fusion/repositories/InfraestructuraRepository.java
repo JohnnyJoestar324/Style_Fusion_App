@@ -15,11 +15,12 @@ public interface InfraestructuraRepository extends JpaRepository<Infraestructura
 
     @Query(""" 
     
-            SELECT new  com.martinezjohnny324.style_fusion.models.dto.ReporteInfraestructuraDto(
+            SELECT new com.martinezjohnny324.style_fusion.models.dto.ReporteInfraestructuraDto(
             cat.nombre,
             COUNT(i.id),
+            COUNT(cat.id),
             (COALESCE(SUM(i.costoMensual), 0)),
-            (COALESCE(SUM(i.costoMensual)* 12 , 0))
+            (COALESCE(SUM(i.costoMensual) * 12 , 0))
             
             )
             FROM Categoria cat

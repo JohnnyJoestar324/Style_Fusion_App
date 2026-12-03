@@ -37,6 +37,7 @@ public class InfraestructuraController {
         model.addAttribute("Lista_Categorias", categoriaService.listaCategorias());
         model.addAttribute("CostosYProyecciones", reporteI);
         model.addAttribute("CantidadServicios", infraestructuraService.CantidadServicios(reporteI));
+        model.addAttribute("CantidadCategorias", infraestructuraService.CantidadCategorias(reporteI));
         model.addAttribute("CostoTotalMensual", infraestructuraService.costos(reporteI));
         model.addAttribute("CostoTotalAnual", infraestructuraService.costosAnuales(reporteI));
         model.addAttribute("Lista_Servicios", ifDto);
