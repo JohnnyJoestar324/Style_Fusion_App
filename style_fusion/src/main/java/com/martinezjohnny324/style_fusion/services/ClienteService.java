@@ -1,13 +1,10 @@
 package com.martinezjohnny324.style_fusion.services;
 
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
-
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
-
 import com.martinezjohnny324.style_fusion.models.Cliente;
 import com.martinezjohnny324.style_fusion.models.Users;
 import com.martinezjohnny324.style_fusion.models.dto.ClienteDto;

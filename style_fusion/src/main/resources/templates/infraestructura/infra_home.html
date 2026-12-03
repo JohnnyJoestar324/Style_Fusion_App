@@ -146,7 +146,9 @@
             <div class="col-12 col-md-4">
                 <div class="card summary-card p-3 p-md-4 h-100">
                     <div class="kpi-label">Costo mensual estimado</div>
-                    <div class="kpi-value">$35.00</div>
+                    <div 
+                    th:with="monedaRef=${!#lists.isEmpty(Lista_Servicios) ? Lista_Servicios[0].moneda : 'USD'}"
+                    th:text="${monedaRef == 'NIO' ? 'C$ ' + CostoTotalMensual: '$ ' + CostoTotalMensual}" class="kpi-value"></div>
                     <small class="text-muted mt-1">Ejemplo de referencia</small>
                 </div>
             </div>
@@ -154,7 +156,8 @@
             <div class="col-12 col-md-4">
                 <div class="card summary-card p-3 p-md-4 h-100">
                     <div class="kpi-label">Proyección anual estimada</div>
-                    <div class="kpi-value">$420.00</div>
+                    <div th:with="monedaRef=${!#lists.isEmpty(Lista_Servicios) ? Lista_Servicios[0].moneda : 'USD'}"
+                        th:text="${monedaRef == 'NIO' ? 'C$ ' + CostoTotalAnual: '$ ' + CostoTotalAnual}" class="kpi-value"></div>
                     <small class="text-muted mt-1">12 meses proyectados</small>
                 </div>
             </div>
@@ -162,7 +165,7 @@
             <div class="col-12 col-md-4">
                 <div class="card summary-card p-3 p-md-4 h-100">
                     <div class="kpi-label">Servicios registrados</div>
-                    <div class="kpi-value">3</div>
+                    <div th:text="${CantidadServicios}" class="kpi-value">3</div>
                     <small class="text-muted mt-1">En 3 categorías</small>
                 </div>
             </div>
@@ -202,14 +205,24 @@
                             <td th:text="${lservicios.proveedor}"></td>
                             <td th:text="${lservicios.plan}"></td>
                             <td><span class="badge text-bg-success-subtle text-success border border-success-subtle">Activo</span></td>
-                            <td th:text="${lservicios.costoMensual}" class="text-end fw-semibold">$</td>
+                            <td th:with="monedaRef=${!#lists.isEmpty(Lista_Servicios) ? Lista_Servicios[0].moneda : 'USD'}"
+                                th:text="${monedaRef == 'NIO' ? 'C$ ' + lservicios.costoMensual: '$ ' + lservicios.costoMensual}"  class="text-end fw-semibold">$</td>
                             <td class="text-end">
-                                <button type="button" class="btn btn-sm btn-outline-primary">Editar</button>
-                                <button type="button" class="btn btn-sm btn-outline-danger">Eliminar</button>
+                                <button type="button"
+                                    class="btn btn-sm btn-outline-primary"
+                                    th:attr="data-url=@{/infraestructura/editar_servicio/{id}(id=${lservicios.id})}"
+                                     onclick="window.location.href = this.getAttribute('data-url')">Editar
+                                </button>
+
+                            <form th:action="@{/infraestructura/eliminar_servicio/{id}(id=${lservicios.id})}"
+                                    method="post"
+                                    class="d-inline"
+                                    onsubmit="return confirm('¿Seguro que deseas eliminar este servicio?');">
+                                    <button type="submit" class="btn btn-sm btn-outline-danger">Eliminar
+                                    </button>
+                                </form>
                             </td>
                         </tr>
-                     
-                       
                     </tbody>
                 </table>
             </div>
