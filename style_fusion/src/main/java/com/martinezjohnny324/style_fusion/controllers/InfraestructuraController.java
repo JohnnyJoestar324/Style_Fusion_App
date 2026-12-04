@@ -38,9 +38,14 @@ public class InfraestructuraController {
         model.addAttribute("CostosYProyecciones", reporteI);
         model.addAttribute("CantidadServicios", infraestructuraService.CantidadServicios(reporteI));
         model.addAttribute("CantidadCategorias", infraestructuraService.CantidadCategorias(reporteI));
-        model.addAttribute("CostoTotalMensual", infraestructuraService.costos(reporteI));
-        model.addAttribute("CostoTotalAnual", infraestructuraService.costosAnuales(reporteI));
+        model.addAttribute("CostoTotalMensualNIO", infraestructuraService.costos(reporteI,"NIO"));
+        model.addAttribute("CostoTotalMensualUSD", infraestructuraService.costos(reporteI,"USD" ));
+        model.addAttribute("CostoTotalAnualNIO", infraestructuraService.costosAnuales(reporteI,"NIO" ));
+        model.addAttribute("CostoTotalAnualUSD", infraestructuraService.costosAnuales(reporteI,"USD" ));
         model.addAttribute("Lista_Servicios", ifDto);
+
+        System.out.println("El tamaño de reporteI es de : " + reporteI.size() + " | CantidadCategorias " + infraestructuraService.CantidadCategorias(reporteI));
+
         return "infraestructura/infra_home";
     }
 
@@ -110,7 +115,12 @@ public class InfraestructuraController {
         return "redirect:/infraestructura";
     }
     
-    
+    @PostMapping("/eliminar_categoria/{id}")
+    public String eliminarCategoria(@PathVariable("id") Long id){
+        categoriaService.EliminarCategoria(id);
+
+        return "redirect:/infraestructura";
+    }
     
 
 

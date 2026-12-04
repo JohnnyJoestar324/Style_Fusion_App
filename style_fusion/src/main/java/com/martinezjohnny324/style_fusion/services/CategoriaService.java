@@ -36,4 +36,15 @@ public class CategoriaService {
         return c.stream().map(cDto -> mp.EntityToDto(cDto)).collect(Collectors.toList());
     }
 
+    public void EliminarCategoria(Long id){
+
+        if(!categoriaRepository.existsById(id)){
+            throw new RuntimeException("Categoria no econtrada con ID: " + id);
+        }
+
+        categoriaRepository.deleteById(id);
+
+
+    }
+
 }

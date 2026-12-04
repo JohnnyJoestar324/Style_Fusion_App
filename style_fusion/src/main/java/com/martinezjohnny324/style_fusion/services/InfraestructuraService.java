@@ -2,6 +2,7 @@ package com.martinezjohnny324.style_fusion.services;
 
 import java.math.BigDecimal;
 import java.util.List;
+import java.util.Objects;
 import java.util.stream.Collectors;
 import org.springframework.stereotype.Service;
 import com.martinezjohnny324.style_fusion.models.Infraestructura;
@@ -44,6 +45,7 @@ public class InfraestructuraService {
            
     }
 
+
     public void  eliminarServicio(Long id){
         if (!infraRepo.existsById(id)) {
             throw new RuntimeException("Servicio no encontrado con ID: " + id);
@@ -56,25 +58,46 @@ public class InfraestructuraService {
         return infraRepo.obtenerCostoYProyeccionesInfraestructura();
     }
 
-    public BigDecimal costos(List<ReporteInfraestructuraDto>reporteI){
-        return reporteI.stream().map(ReporteInfraestructuraDto::getCostoTotal)
-                        .reduce(BigDecimal.ZERO,BigDecimal::add);
+    public BigDecimal costos(List<ReporteInfraestructuraDto>reporteI, String moneda){
+
+        if (reporteI==null || reporteI.isEmpty() || moneda==null) {
+            
+            return new BigDecimal ("0.00");
+        }
+
+
+
+        return reporteI.stream()
+                        .filter(ri -> ri.getMoneda()!=null && moneda.equalsIgnoreCase(ri.getMoneda().trim()))
+                        .map(ri -> ri.getCostoTotal() !=null ? ri.getCostoTotal():
+                        BigDecimal.ZERO).reduce(BigDecimal.ZERO, BigDecimal::add);
+                    
     }
 
-    public BigDecimal costosAnuales(List<ReporteInfraestructuraDto> reporteAnual){
-        return  reporteAnual.stream().map(ReporteInfraestructuraDto::getTotalProyeccionAnual)
-                            .reduce(BigDecimal.ZERO, BigDecimal::add);
+    public BigDecimal costosAnuales(List<ReporteInfraestructuraDto> reporteAnual, String moneda){
+        return  reporteAnual.stream()
+                            .filter(r-> r.getMoneda()!=null && moneda.equalsIgnoreCase(r.getMoneda().trim()))
+                            .map(r -> r.getTotalProyeccionAnual()!=null ? r.getTotalProyeccionAnual():
+                            BigDecimal.ZERO).reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
 
     public Long CantidadCategorias(List<ReporteInfraestructuraDto>reporteCategorias){
+
+        if (reporteCategorias==null||reporteCategorias.isEmpty()) {
+            return 0L;
+        }
+
         return reporteCategorias.stream().map(ReporteInfraestructuraDto::getCantidadCategorias)
-                                .reduce(0L, Long::sum);
+                                .filter(Objects::nonNull)
+                                .mapToLong(Long::longValue)
+                                .sum();
     }
 
     public Long CantidadServicios(List<ReporteInfraestructuraDto>reportecantidad){
         return reportecantidad.stream().map(ReporteInfraestructuraDto::getCantidadServicios)
                                 .reduce(0L, Long::sum);
     }
+
 
 }

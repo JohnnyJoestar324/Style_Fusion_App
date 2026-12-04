@@ -114,7 +114,7 @@
 
             .category-filter {
                 width: auto;
-                min-width: 210px;
+                min-width: 190px;
             }
         }
     </style>
@@ -168,42 +168,81 @@
         <div class="row g-3 mb-4">
             <div class="col-12 col-md-4">
                 <div class="card summary-card p-3 p-md-4 h-100">
-                    <div class="kpi-label">Costo mensual estimado</div>
-                    <div th:with="monedaRef=${!#lists.isEmpty(Lista_Servicios) ? Lista_Servicios[0].moneda : 'USD'}"
-                         th:text="${monedaRef == 'NIO' ? 'C$ ' + CostoTotalMensual: '$ ' + CostoTotalMensual}" class="kpi-value"></div>
-                    <small class="text-muted mt-1">Ejemplo de referencia</small>
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                        <div th:text=" 'Costo mensual estimado para el mes de ' + ${#dates.format(new java.util.Date(), 'MMMM')}"   class="fw-semibold text-dark mb-0"></div>
+                        <span class="badge text-bg-light border text-secondary">USD y NIO</span>
+                    </div>
+
+                    <!-- Desglose visual separado por moneda -->
+                    <div class="border-top pt-2 small">
+                        <div class="d-flex justify-content-between text-muted">
+                            <span>Total en Dólares (USD):</span>
+                            <span th:text=" '$ ' + ${CostoTotalMensualUSD}" class="fw-semibold text-dark"></span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted mt-1">
+                            <span>Total en Córdobas (NIO):</span>
+                            <span th:text=" 'C$ ' + ${CostoTotalMensualNIO}" class="fw-semibold text-dark"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="col-12 col-md-4">
                 <div class="card summary-card p-3 p-md-4 h-100">
-                    <div class="kpi-label">Proyección anual estimada</div>
-                    <div th:with="monedaRef=${!#lists.isEmpty(Lista_Servicios) ? Lista_Servicios[0].moneda : 'USD'}"
-                         th:text="${monedaRef == 'NIO' ? 'C$ ' + CostoTotalAnual: '$ ' + CostoTotalAnual}" class="kpi-value"></div>
-                    <small class="text-muted mt-1">12 meses proyectados</small>
+                    <div class="d-flex justify-content-between align-items-center gap-2 mb-2">
+                        <div th:text=" 'Proyeccion estimada para el año  ' + ${#dates.format(new java.util.Date(), 'YYYY')}" class="fw-semibold text-dark mb-0"></div>
+                        <span class="badge text-bg-light border text-secondary">12 meses</span>
+                    </div>
+
+                    <!-- Desglose visual separado por moneda -->
+                    <div class="border-top pt-2 small">
+                        <div class="d-flex justify-content-between text-muted">
+                            <span>Anual en Dólares (USD):</span>
+                            <span th:text=" '$ ' + ${CostoTotalAnualUSD} " class="fw-semibold text-dark"></span>
+                        </div>
+                        <div class="d-flex justify-content-between text-muted mt-1">
+                            <span>Anual en Córdobas (NIO):</span>
+                            <span th:text=" '$ ' + ${CostoTotalAnualNIO} "   class="fw-semibold text-dark"></span>
+                        </div>
+                    </div>
                 </div>
             </div>
 
             <div class="col-12 col-md-4">
                 <div class="card summary-card p-3 p-md-4 h-100">
                     <div class="kpi-label">Servicios registrados</div>
-                    <div th:text="${CantidadServicios}" class="kpi-value">3</div>
-                    <small th:text="${'En ' + CantidadCategorias + ' categorias'}" class="text-muted mt-1"></small>
+                    <div th:text="${CantidadServicios}" class="kpi-value"></div>
+                    <small th:text="${CantidadCategorias + ' categorias diponibles'}" class="text-muted mt-1"></small>
                 </div>
             </div>
         </div>
 
         <div class="card panel-card p-3 p-md-4">
-            <div class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2 mb-3">
+            <div class="d-flex flex-column flex-lg-row justify-content-between align-items-start align-items-lg-center gap-2 mb-3">
                 <h2 class="h5 fw-semibold m-0">Servicios de infraestructura</h2>
 
-                <select class="form-select category-filter" aria-label="Filtrar por categoría">
-                    <option selected>Todas las categorías</option>
-                    <option th:each="lca:${Lista_Categorias}"
-                            th:value="${lca.id}"
-                            th:text="${lca.nombre}">
-                    </option>
-                </select>
+                <!-- Filtros visuales listos para conectar después -->
+                <div class="d-flex flex-column flex-sm-row flex-wrap gap-2 w-100 w-lg-auto justify-content-lg-end">
+                    <select class="form-select category-filter" aria-label="Filtrar por tipo">
+                        <option selected value="">Tipo: Todos</option>
+                        <option value="COSTO">Costo</option>
+                        <option value="GASTO">Gasto</option>
+                    </select>
+
+                    <select class="form-select category-filter" aria-label="Filtrar por frecuencia">
+                        <option selected value="">Frecuencia: Todas</option>
+                        <option value="FIJO">Fijo</option>
+                        <option value="VARIABLE">Variable</option>
+                    </select>
+
+                    <select class="form-select category-filter" aria-label="Filtrar por categoría">
+                        <option selected>Todas las categorías</option>
+                        <option th:each="lca:${Lista_Categorias}"
+                                th:value="${lca.id}"
+                                th:text="${lca.nombre}">
+                        </option>
+                    </select>
+                </div>
             </div>
 
             <div class="table-responsive">
@@ -212,6 +251,8 @@
                         <tr>
                             <th>Servicio</th>
                             <th>Categoría</th>
+                            <th>Tipo</th>
+                            <th>Frecuencia</th>
                             <th>Proveedor</th>
                             <th>Plan</th>
                             <th>Estado</th>
@@ -223,11 +264,13 @@
                         <tr th:each="lservicios : ${Lista_Servicios}">
                             <td th:text="${lservicios.nombreServicios}" class="fw-medium"></td>
                             <td><span th:text="${lservicios.nombreCategoria}" class="badge rounded-pill px-3 py-2 badge-computo"></span></td>
+                            <!-- Badges visuales listos para conectar a tus campos de Costo/Gasto y Fijo/Variable -->
+                            <td><span class="badge rounded-pill text-bg-primary-subtle text-primary border border-primary-subtle">Costo / Gasto</span></td>
+                            <td><span class="badge rounded-pill text-bg-secondary-subtle text-secondary border border-secondary-subtle">Fijo / Variable</span></td>
                             <td th:text="${lservicios.proveedor}"></td>
                             <td th:text="${lservicios.plan}"></td>
                             <td><span class="badge text-bg-success-subtle text-success border border-success-subtle">Activo</span></td>
-                            <td th:with="monedaRef=${!#lists.isEmpty(Lista_Servicios) ? Lista_Servicios[0].moneda : 'USD'}"
-                                th:text="${monedaRef == 'NIO' ? 'C$ ' + lservicios.costoMensual: '$ ' + lservicios.costoMensual}" class="text-end fw-semibold">$</td>
+                            <td th:text="${(lservicios.moneda=='NIO' ? 'C$ ': '$ ') + lservicios.costoMensual + ' ' + lservicios.moneda}" class="text-end fw-semibold">$</td>
                             <td class="text-end">
                                 <button type="button"
                                         class="btn btn-sm btn-outline-primary"

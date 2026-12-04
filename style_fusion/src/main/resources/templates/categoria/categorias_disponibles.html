@@ -37,7 +37,7 @@
                                     <th>ID</th>
                                     <th>Nombre de la categoria</th>
                                     <th>Descripcion</th>
-                                    <!--th>Acciones</th-->
+                                    <th>Acciones</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -45,7 +45,13 @@
                                     <td th:text="${lc.id}"></td>
                                     <td th:text="${lc.nombre}"></td>
                                     <td th:text="${lc.descripcion}"></td>
-                                  <!--td-->
-                                    <!--a th:href="@{'/membresia/editar_membresia/' + ${lm.id}}" class="btn btn-warning">Editar</a-->                                            
+                                    <td>
+                                       <form th:action="@{/infraestructura/eliminar_categoria/{id}(id=${lc.id})}" method="post" style="display:inline;">
+                                            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}" />
+                                                <button type="submit" class="btn btn-danger btn-sm"
+                                                     th:onclick="'return confirm(\'¿Está seguro de que desea eliminar esta categoria?\');'">
+                                                        Eliminar
+                                                    </button>
+                                            </form>                                            
                                     
                                     
